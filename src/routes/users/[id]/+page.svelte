@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import api from '$lib/apis';
 	import { user as me, type User } from '$lib/stores/auth';
 	import { Avatar, AvatarFallback } from '$lib/components/ui/avatar';
@@ -15,7 +15,7 @@
 	let isFollowing = $state(false);
 
 	async function load() {
-		const id = $page.params.id!;
+		const id = page.params.id!;
 		const [u, fr, fw, isF] = await Promise.all([
 			api.user.getUserById(id),
 			api.follow.getFollowers(id),
@@ -31,7 +31,7 @@
 	onMount(load);
 
 	async function toggleFollow() {
-		const id = $page.params.id!;
+		const id = page.params.id!;
 		if (isFollowing) {
 			await api.follow.unfollow(id);
 		} else {

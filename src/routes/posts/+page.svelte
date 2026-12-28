@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { localizeHref } from '$lib/paraglide/runtime.js';
 	import { onMount } from 'svelte';
 	import api from '$lib/apis';
 	import { Button } from '$lib/components/ui/button';
@@ -123,7 +124,7 @@
 
 	<div class="space-y-3">
 		{#each posts as post (post.id)}
-			<a href={`/posts/${post.id}`} class="block">
+			<a href={localizeHref(`/posts/${post.id}`)} class="block">
 				<Card class="transition-shadow hover:shadow-md">
 					<CardContent class="pt-6">
 						<h2 class="text-lg font-semibold">{post.title}</h2>

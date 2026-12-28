@@ -1,6 +1,7 @@
 <script lang="ts">
+	import { localizeHref } from '$lib/paraglide/runtime.js';
 	import { onMount } from 'svelte';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import api from '$lib/apis';
 	import { Badge } from '$lib/components/ui/badge';
 	import { Card, CardContent, CardHeader, CardTitle } from '$lib/components/ui/card';
@@ -17,14 +18,14 @@
 	let todo = $state<Todo | null>(null);
 
 	onMount(async () => {
-		const res = await api.todo.getTodoById($page.params.id!);
+		const res = await api.todo.getTodoById(page.params.id!);
 		todo = res.data.data.todo;
 	});
 </script>
 
 <div class="mx-auto max-w-2xl space-y-4 px-4 py-8">
 	<a
-		href="/todos"
+		href={localizeHref('/todos')}
 		class="text-muted-foreground hover:text-foreground text-sm underline underline-offset-4"
 	>
 		← Back to todos

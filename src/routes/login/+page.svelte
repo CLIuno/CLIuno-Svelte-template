@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { localizeHref } from '$lib/paraglide/runtime.js';
 	import { goto } from '$app/navigation';
 	import { authError, authLoading, login } from '$lib/stores/auth';
 	import { Alert, AlertDescription } from '$lib/components/ui/alert';
@@ -15,7 +16,7 @@
 		e.preventDefault();
 		try {
 			await login(usernameOrEmail, password);
-			goto('/todos');
+			goto(localizeHref('/todos'));
 		} catch {
 			// error state handled by the store
 		}
@@ -61,13 +62,13 @@
 				</Button>
 				<div class="flex justify-between text-sm">
 					<a
-						href="/forgot-password"
+						href={localizeHref('/forgot-password')}
 						class="text-muted-foreground hover:text-foreground underline underline-offset-4"
 					>
 						Forgot password?
 					</a>
 					<a
-						href="/register"
+						href={localizeHref('/register')}
 						class="text-muted-foreground hover:text-foreground underline underline-offset-4"
 					>
 						Create account

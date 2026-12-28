@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { localizeHref } from '$lib/paraglide/runtime.js';
 	import { Button } from '$lib/components/ui/button';
 </script>
 
@@ -9,6 +10,6 @@
 			A SvelteKit template wired to the shared CLIuno REST contract — auth, todos, posts and follows
 			out of the box.
 		</p>
-		<Button href="/register" size="lg">Get Started</Button>
+		<Button href={localizeHref('/register')} size="lg">Get Started</Button>
 	</div>
 </div>

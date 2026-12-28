@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { localizeHref } from '$lib/paraglide/runtime.js';
 	import { onMount } from 'svelte';
 	import api from '$lib/apis';
 	import { Button } from '$lib/components/ui/button';
@@ -77,7 +78,7 @@
 				<Checkbox checked={todo.is_completed} onCheckedChange={() => toggle(todo.id)} />
 				<div class="min-w-0 flex-1">
 					<a
-						href={`/todos/${todo.id}`}
+						href={localizeHref(`/todos/${todo.id}`)}
 						class={todo.is_completed ? 'text-muted-foreground line-through' : 'hover:underline'}
 					>
 						{todo.title}

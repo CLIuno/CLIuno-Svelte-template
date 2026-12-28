@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { localizeHref } from '$lib/paraglide/runtime.js';
 	import api from '$lib/apis';
 	import { Alert, AlertDescription } from '$lib/components/ui/alert';
 	import { Button } from '$lib/components/ui/button';
@@ -48,7 +49,7 @@
 				</form>
 			{/if}
 			<a
-				href="/login"
+				href={localizeHref('/login')}
 				class="text-muted-foreground hover:text-foreground text-sm underline underline-offset-4"
 			>
 				Back to login
