@@ -1,5 +1,6 @@
 import axios from 'axios';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
+import { localizeHref } from '$lib/paraglide/runtime.js';
 
 const BASE_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:3000/api/v1';
 
@@ -22,8 +23,9 @@ http.interceptors.response.use(
 		if (browser && error.response?.status === 401) {
 			localStorage.removeItem('token');
 			localStorage.removeItem('refreshToken');
-			if (location.pathname !== '/login') {
-				location.href = '/login';
+			const login = localizeHref('/login');
+			if (location.pathname !== login) {
+				location.href = login;
 			}
 		}
 		return Promise.reject(error);

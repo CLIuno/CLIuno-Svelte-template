@@ -1,6 +1,7 @@
 <script lang="ts">
+	import { localizeHref } from '$lib/paraglide/runtime.js';
 	import { onMount } from 'svelte';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import api from '$lib/apis';
 	import { Button } from '$lib/components/ui/button';
 	import { Card, CardContent, CardHeader, CardTitle } from '$lib/components/ui/card';
@@ -27,7 +28,7 @@
 	let comment = $state('');
 
 	async function fetchPost() {
-		const res = await api.post.getPostById($page.params.id!);
+		const res = await api.post.getPostById(page.params.id!);
 		post = res.data.data.post;
 	}
 
@@ -36,7 +37,7 @@
 	async function addComment(e: SubmitEvent) {
 		e.preventDefault();
 		if (!comment.trim()) return;
-		await api.post.createComment($page.params.id!, { content: comment });
+		await api.post.createComment(page.params.id!, { content: comment });
 		comment = '';
 		await fetchPost();
 	}
@@ -44,7 +45,7 @@
 
 <div class="mx-auto max-w-2xl space-y-4 px-4 py-8">
 	<a
-		href="/posts"
+		href={localizeHref('/posts')}
 		class="text-muted-foreground hover:text-foreground text-sm underline underline-offset-4"
 	>
 		← Back to posts

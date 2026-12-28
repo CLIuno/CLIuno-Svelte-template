@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { localizeHref } from '$lib/paraglide/runtime.js';
 	import { onMount } from 'svelte';
 	import api from '$lib/apis';
 	import type { User } from '$lib/stores/auth';
@@ -29,7 +30,7 @@
 	{/if}
 	<div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
 		{#each users as u (u.id)}
-			<a href={`/users/${u.id}`} class="block">
+			<a href={localizeHref(`/users/${u.id}`)} class="block">
 				<Card class="transition-shadow hover:shadow-md">
 					<CardContent class="flex items-center gap-3 pt-6">
 						<Avatar>

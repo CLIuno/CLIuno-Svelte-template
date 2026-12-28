@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { localizeHref } from '$lib/paraglide/runtime.js';
 	import { goto } from '$app/navigation';
 	import { authError, authLoading, register } from '$lib/stores/auth';
 	import { Alert, AlertDescription } from '$lib/components/ui/alert';
@@ -22,7 +23,7 @@
 		e.preventDefault();
 		try {
 			await register(form);
-			goto('/login');
+			goto(localizeHref('/login'));
 		} catch {
 			// error state handled by the store
 		}
@@ -91,7 +92,9 @@
 				</Button>
 				<p class="text-muted-foreground text-center text-sm">
 					Already have an account?
-					<a href="/login" class="text-foreground underline underline-offset-4">Login</a>
+					<a href={localizeHref('/login')} class="text-foreground underline underline-offset-4"
+						>Login</a
+					>
 				</p>
 			</form>
 		</CardContent>
